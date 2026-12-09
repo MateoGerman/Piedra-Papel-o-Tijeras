@@ -1,8 +1,7 @@
 import random
 
-
+#Convierte la opcion numerica en la opcion del juego 1=piedra, 2=papel y 3=tijera
 def nombre_jugada(n):
-    """Convierte el número de la jugada en texto (equivale a NombreJugada)."""
     if n == 1:
         return "Piedra"
     elif n == 2:
@@ -10,19 +9,16 @@ def nombre_jugada(n):
     else:
         return "Tijera"
 
-
+#Pide al usuario una opcion entre 1 y 3, revisa que la opcion ingresada este entre el grupo
 def pedir_jugada():
-    """Pide la opción al jugador hasta que sea un número válido entre 1 y 3.
-    Equivale al ciclo interno 'Repetir ... Hasta Que' del pseudocódigo."""
+    
     while True:
         print()
         print("1. Piedra")
         print("2. Papel")
         print("3. Tijera")
         entrada = input("ESCOJE TU OPCION (1-3): ")
-
-        # En PSeInt 'Leer' ya garantiza un entero; en Python hay que
-        # comprobar que lo escrito sea realmente un número para evitar errores.
+        # Si la opcion no es un numero entero entre el 1 y el 3 se solicita ingresar la opcion nuevamente
         if entrada.isdigit() and 1 <= int(entrada) <= 3:
             return int(entrada)
 
@@ -35,44 +31,53 @@ def main():
 
     print("PIEDRA, PAPEL O TIJERA")
 
-    # Ciclo externo: se ejecuta al menos una vez y se repite hasta que
-    # el usuario escriba 0 (equivale a 'Repetir ... Hasta Que seguir = 0').
+    # Ciclo externo: se repite hasta que el usuario escriba 0
     while True:
         jugador = pedir_jugada()
 
-        # Aleatorio(1, 3) de PSeInt -> randint incluye ambos extremos
+        # Elige un número al azar entre 1 y 3 
         compu = random.randint(1, 3)
 
         print()
         print("Tú elegiste:", nombre_jugada(jugador))
         print("La computadora eligió:", nombre_jugada(compu))
 
-        # Truco matemático para decidir el ganador sin muchos 'if':
-        #   dif = 0 -> empate
-        #   dif = 1 -> gana el jugador (papel>piedra, tijera>papel, piedra>tijera)
-        #   dif = 2 -> gana la computadora
-        # Se suma 3 para que el resultado nunca sea negativo antes del módulo.
-        dif = (jugador - compu + 3) % 3
+        # Se decide al jugador dependiendo de los resultados y de la jerarquia Papel>piedra piedra>tijera tijera>papel
+        
 
-        if dif == 0:
+        if jugador == compu:
+            # Si ambos eligen lo mismo es empate
             print("EMPATE")
-        elif dif == 1:
+
+        elif jugador == 1 and compu == 3:
+            # Piedra gana a tijera
             print("GANASTE")
             puntos_j += 1
+
+        elif jugador == 2 and compu == 1:
+            # Papel gana a piedra
+            print("GANASTE")
+            puntos_j += 1
+
+        elif jugador == 3 and compu == 2:
+            # Tijera gana a papel
+            print("GANASTE")
+            puntos_j += 1
+
         else:
+            # Cualquier otro caso significa que gana la computadora
             print("PERDISTE")
             puntos_c += 1
 
         print("Marcador -> Tú:", puntos_j, "| Computadora:", puntos_c)
 
-        # Pregunta si se quiere otra ronda. Cualquier valor distinto de "0"
-        # (incluso una letra) se interpreta como continuar; solo "0" termina.
+        # Pregunta si quiere seguir jugando
         print()
         seguir = input("¿Otra ronda? (1 = Sí, 0 = No): ").strip()
         if seguir == "0":
             break
 
-    # Resultado final comparando los marcadores
+    # Resultado final comparando el marcador
     print()
     print("RESULTADO")
     print("Tú:", puntos_j, " Computadora:", puntos_c)
